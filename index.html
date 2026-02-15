@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新春祝福语生成器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f9e3e3, #fff9e6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.2);
+            padding: 40px;
+            text-align: center;
+            border: 8px solid #e74c3c;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #e74c3c, #f1c40f, #2ecc71, #3498db, #9b59b6, #e74c3c);
+            background-size: 600% 100%;
+            animation: rainbow 8s linear infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 600% 50%; }
+        }
+        
+        h1 {
+            color: #e74c3c;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #f39c12;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .blessing-container {
+            min-height: 200px;
+            background-color: #fff9e6;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px dashed #f1c40f;
+            box-shadow: inset 0 0 15px rgba(241, 196, 15, 0.2);
+            position: relative;
+        }
+        
+        .blessing-text {
+            font-size: 1.8rem;
+            color: #c0392b;
+            line-height: 1.6;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+        
+        .blessing-container:before {
+            content: "“";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(231, 76, 60, 0.2);
+            font-family: serif;
+        }
+        
+        .blessing-container:after {
+            content: "”";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 5rem;
+            color: rgba(231, 76, 60, 0.2);
+            font-family: serif;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #e74c3c, #f39c12);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(231, 76, 60, 0.5);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .counter {
+            margin-top: 25px;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .counter span {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .decoration:nth-child(1) { top: 20px; left: 30px; transform: rotate(-15deg); }
+        .decoration:nth-child(2) { top: 20px; right: 30px; transform: rotate(15deg); }
+        .decoration:nth-child(3) { bottom: 20px; left: 30px; transform: rotate(15deg); }
+        .decoration:nth-child(4) { bottom: 20px; right: 30px; transform: rotate(-15deg); }
+        
+        .instructions {
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .blessing-text {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration">🧧</div>
+        <div class="decoration">🎉</div>
+        <div class="decoration">🏮</div>
+        <div class="decoration">🎊</div>
+        
+        <h1>新春祝福语生成器</h1>
+        <p class="subtitle">点击按钮，获取随机新春祝福语</p>
+        
+        <div class="blessing-container">
+            <div class="blessing-text" id="blessingText">点击下方按钮，获取新春祝福！</div>
+        </div>
+        
+        <button class="btn" id="blessingBtn">获取新春祝福</button>
+        
+        <div class="counter">
+            已生成祝福语: <span id="counter">0</span> 条
+        </div>
+        
+        <p class="instructions">
+            每次点击按钮，系统会随机显示一条不同的新春祝福语。<br>
+            祝福语涵盖传统祝福、健康、事业、家庭等多个方面。
+        </p>
+    </div>
+
+    <script>
+        // 新春祝福语数组
+        const blessings = [
+            "新春快乐，万事如意，阖家幸福！",
+            "恭贺新禧，笑口常开，好运连连！",
+            "新年大吉，财源广进，步步高升！",
+            "身体健康，龙马精神，福寿安康！",
+            "心想事成，万事顺意，前程似锦！",
+            "岁岁平安，年年有余，吉祥如意！",
+            "金玉满堂，喜气洋洋，幸福美满！",
+            "五福临门，六六大顺，七星高照！",
+            "八方来财，九九同心，十全十美！",
+            "一帆风顺，二龙腾飞，三阳开泰！",
+            "四季平安，五福临门，六六大顺！",
+            "七星高照，八方来财，九九同心！",
+            "十全十美，百事亨通，千事吉祥！",
+            "万事如意，合家欢乐，龙年大吉！",
+            "瑞雪兆丰年，红梅报新春，新年新气象！",
+            "春回大地，福满人间，吉祥如意！",
+            "辞旧迎新，万象更新，喜气盈门！",
+            "花开富贵，竹报平安，福星高照！",
+            "鸿运当头，福气东来，吉星高照！",
+            "家兴人兴事业兴，福旺财旺运气旺！"
+        ];
+        
+        // 获取DOM元素
+        const blessingText = document.getElementById('blessingText');
+        const blessingBtn = document.getElementById('blessingBtn');
+        const counter = document.getElementById('counter');
+        
+        // 初始化变量
+        let clickCount = 0;
+        let previousIndex = -1;
+        
+        // 随机获取祝福语的函数
+        function getRandomBlessing() {
+            let randomIndex;
+            
+            // 确保不会连续出现相同的祝福语
+            do {
+                randomIndex = Math.floor(Math.random() * blessings.length);
+            } while (randomIndex === previousIndex && blessings.length > 1);
+            
+            previousIndex = randomIndex;
+            return blessings[randomIndex];
+        }
+        
+        // 创建烟花效果的函数
+        function createFirework(x, y) {
+            const colors = ['#e74c3c', '#f39c12', '#2ecc71', '#3498db', '#9b59b6'];
+            
+            for (let i = 0; i < 15; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                
+                // 随机颜色
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.backgroundColor = color;
+                
+                // 随机位置
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = 2 + Math.random() * 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                // 设置初始位置
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                
+                document.body.appendChild(firework);
+                
+                // 动画效果
+                let opacity = 1;
+                let posX = x;
+                let posY = y;
+                const size = 5 + Math.random() * 10;
+                
+                const animateFirework = () => {
+                    opacity -= 0.02;
+                    posX += vx;
+                    posY += vy;
+                    
+                    firework.style.opacity = opacity;
+                    firework.style.left = posX + 'px';
+                    firework.style.top = posY + 'px';
+                    firework.style.transform = `scale(${opacity})`;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animateFirework);
+                    } else {
+                        if (firework.parentNode) {
+                            firework.parentNode.removeChild(firework);
+                        }
+                    }
+                };
+                
+                requestAnimationFrame(animateFirework);
+            }
+        }
+        
+        // 按钮点击事件
+        blessingBtn.addEventListener('click', function() {
+            // 获取随机祝福语
+            const newBlessing = getRandomBlessing();
+            
+            // 添加淡出效果
+            blessingText.style.opacity = 0;
+            
+            // 短暂延迟后更新文本并淡入
+            setTimeout(() => {
+                blessingText.textContent = newBlessing;
+                blessingText.style.opacity = 1;
+                
+                // 添加一点缩放动画
+                blessingText.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    blessingText.style.transform = 'scale(1)';
+                }, 200);
+                
+                // 增加点击计数
+                clickCount++;
+                counter.textContent = clickCount;
+                
+                // 创建烟花效果
+                const rect = blessingBtn.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                createFirework(x, y);
+                
+                // 按钮动画
+                blessingBtn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    blessingBtn.style.transform = 'scale(1)';
+                }, 150);
+                
+            }, 300);
+        });
+        
+        // 初始加载时显示一条随机祝福语
+        window.addEventListener('load', function() {
+            blessingText.textContent = getRandomBlessing();
+        });
+    </script>
+</body>
+</html>
